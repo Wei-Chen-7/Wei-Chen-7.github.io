@@ -1,19 +1,45 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Logo from "./Logo";
 import { nav } from "@/lib/content";
+
+/* Page background per theme, mirrored into <meta name="theme-color"> so the
+ * mobile browser bar matches the site (keep in step with --paper). */
+const THEME_COLOR = { light: "#ffffff", dark: "#0a0a0a" } as const;
 
 export default function TopNav() {
   const [active, setActive] = useState<string>("about");
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   // Adopt the theme the pre-paint script already set on <html>.
   useEffect(() => {
     const current = document.documentElement.getAttribute("data-theme");
     setTheme(current === "dark" ? "dark" : "light");
   }, []);
+
+  // The site's own toggle can disagree with the OS setting the meta tags
+  // were written for, so follow the theme actually in use.
+  useEffect(() => {
+    document
+      .querySelectorAll('meta[name="theme-color"]')
+      .forEach((m) => m.setAttribute("content", THEME_COLOR[theme]));
+  }, [theme]);
+
+  // Escape closes the Index panel and returns focus to its button.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   // Scrollspy — highlight the section currently under the masthead.
   useEffect(() => {
@@ -87,6 +113,7 @@ export default function TopNav() {
 
         <div className="nav-controls">
           <button
+            ref={toggleRef}
             className="nav-toggle"
             aria-expanded={menuOpen}
             aria-controls="nav-menu"

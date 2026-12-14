@@ -20,11 +20,14 @@ needs Wei to confirm or supply real copy before launch.
 - **Email:** **wchen@wabash.edu**  *(confirmed by Wei; the Brand Guide's `chen@wabash.edu` is wrong)*
 - **GitHub:** github.com/Wei-Chen-7  *(the account was renamed from Chin-Way, whose profile URL now 404s)*
 - **LinkedIn:** linkedin.com/in/wei-chen  *(confirmed by Wei)*
-- **Status:** `◍ Available for opportunities`
+- **Status:** `◍ Open to summer 2027 research`  *(Dec 2026; was "Available for opportunities")*
 
 ## Positioning
-- **Hero line (Guide):** "Wei Chen, building things that think."
+- **Hero line:** "Wei Chen, the math under the machine."  *(Dec 2026; the Guide's original was
+  "Wei Chen, building things that think.")*
 - **Secondary CTA (Folio):** "Pick me for the things that matter — hard calls, new rooms, better paths."
+  *(Dec 2026: the site's Contact line is now "Got a hard problem in quantum, ML, or number
+  theory? I'd like to hear it.", since Strengths sits right above Contact.)*
 - **Mission (Guide):** "Build careful, curious tools — and write about them — so other
   people can notice the same shapes."
 
@@ -39,6 +42,8 @@ needs Wei to confirm or supply real copy before launch.
 - **Class of 2028 (expected)** at Wabash, then Columbia via the 3-2 Combined Plan. *(confirmed by Wei)*
 
 ## Strengths — the centerpiece (Folio · CliftonStrengths Top 5)
+*(Dec 2026: on the site the section moved to just before Contact, and the cards show the
+name, metaphor and "at my best" only; the growth edges below are kept for reference.)*
 Each card: name + metaphor, an "at my best," and a growth edge. Use the Guide's
 Strengths-Portfolio slide treatment (cover / section opener / content) for this section.
 

@@ -276,7 +276,7 @@ svg {
   background: var(--ink-900);
   color: var(--paper);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: var(--tr-mono);
   padding: 12px 18px;
@@ -421,7 +421,7 @@ code {
   border: 1px solid var(--ink-900);
   color: var(--fg-1);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: var(--tr-mono);
@@ -459,7 +459,7 @@ code {
   border: 1px solid var(--ink-900);
   border-radius: var(--r-pill);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: var(--tr-mono);
@@ -483,6 +483,13 @@ code {
 }
 .hero h1 .red-dot {
   color: var(--red-500);
+}
+/* The set line breaks only fit from ~520px up; on phones the headline
+ * wraps on its own (Wei Chen, / the math / under the / machine.) */
+@media (max-width: 520px) {
+  .hero h1 br {
+    display: none;
+  }
 }
 
 .hero-lede {
@@ -513,7 +520,7 @@ code {
 .btn,
 .btn-ghost {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: var(--tr-mono);
@@ -570,7 +577,7 @@ code {
 }
 .currently .item-key {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: var(--tr-mono);
@@ -603,7 +610,7 @@ code {
 }
 .section-head .num {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: var(--tr-mono);
@@ -729,7 +736,7 @@ code {
 }
 .about-meta .k {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: var(--tr-mono);
@@ -770,7 +777,7 @@ code {
 }
 .strength-card .num {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: var(--tr-mono);
@@ -786,11 +793,11 @@ code {
 }
 .strength-card .metaphor {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: var(--tr-mono);
-  color: var(--salmon-400);
+  color: #ffffff;
 }
 .strength-card .at-best {
   font-family: var(--font-sans);
@@ -799,25 +806,6 @@ code {
   color: rgba(255, 255, 255, 0.9);
   margin: 0;
   flex: 1;
-}
-.strength-card .edge {
-  font-family: var(--font-sans);
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.88);
-  margin: 0;
-  padding-top: 13px;
-  border-top: 1px solid var(--rule-on-red);
-}
-.strength-card .edge .edge-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: var(--tr-mono);
-  color: rgba(255, 255, 255, 0.85);
-  display: block;
-  margin-bottom: 5px;
 }
 /* Closing cell — a quiet pull-quote that fills the 6th grid slot */
 .strength-card.closing {
@@ -853,7 +841,7 @@ code {
 }
 .rows .row .when {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: var(--tr-mono);
@@ -861,7 +849,7 @@ code {
 }
 .rows .row .where {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: var(--tr-mono);
@@ -915,7 +903,7 @@ code {
 
 .tag {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: var(--tr-mono);
@@ -953,7 +941,7 @@ code {
 }
 .project-card .num {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: var(--tr-mono);
@@ -1022,7 +1010,7 @@ code {
 }
 .link-list a {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: var(--tr-mono);
@@ -1063,7 +1051,7 @@ code {
   align-items: center;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: var(--tr-mono);
@@ -1072,6 +1060,69 @@ code {
 }
 .quiet-note .marker {
   color: var(--red-500);
+}
+
+/* =============================================================
+ * Digraph figure (Research) — drawn by components/Digraph.tsx.
+ * Ink and red come from the theme tokens, so it follows dark mode.
+ * ============================================================= */
+.digraph {
+  margin: 22px 0 6px;
+  max-width: 620px;
+}
+.digraph svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.digraph figcaption {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--fg-muted);
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+.dg-edge {
+  stroke: var(--ink-500);
+  stroke-width: 1.2;
+  fill: none;
+}
+.dg-cycle {
+  stroke: var(--red-500);
+  stroke-width: 1.6;
+  fill: none;
+}
+.dg-head.is-ink {
+  fill: var(--ink-500);
+}
+.dg-head.is-red {
+  fill: var(--red-500);
+}
+.dg-node circle {
+  fill: var(--bg-1);
+  stroke: var(--ink-900);
+  stroke-width: 1.2;
+}
+.dg-node text {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 500;
+  fill: var(--ink-900);
+  text-anchor: middle;
+}
+.dg-node.is-cycle circle {
+  fill: var(--red-500);
+  stroke: var(--red-500);
+}
+.dg-node.is-cycle text {
+  fill: #ffffff;
+}
+/* Too small to read on a phone: keep the shape, drop the numbers */
+@media (max-width: 520px) {
+  .dg-node text {
+    display: none;
+  }
 }
 
 /* =============================================================
@@ -1120,7 +1171,7 @@ code {
 }
 .contact-rows .k {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: var(--tr-mono);
@@ -1184,7 +1235,7 @@ code {
 }
 .footer .meta-row {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: var(--tr-mono);
