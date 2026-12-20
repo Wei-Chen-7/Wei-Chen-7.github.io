@@ -24,17 +24,26 @@ export const identity = {
     href: "https://www.linkedin.com/in/wei-chen/",
   },
   location: "Crawfordsville, IN",
-  status: "Available for opportunities",
+  status: "Open to summer 2027 research",
+  // CV download. Drop the PDF into public/ (e.g. public/cv.pdf) and set this
+  // to its path ("/cv.pdf"); the hero button and the Contact row appear only
+  // once it is set.
+  cv: null as string | null,
 };
+
+/** Prefix a public/ asset path with the Pages base path (empty at the root). */
+export function asset(path: string): string {
+  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+}
 
 export const nav = [
   { num: 1, label: "About", id: "about" },
   { num: 2, label: "Research", id: "research" },
-  { num: 3, label: "Strengths", id: "strengths" },
+  { num: 3, label: "Writing", id: "writing" },
   { num: 4, label: "Projects", id: "projects" },
   { num: 5, label: "Experience", id: "experience" },
   { num: 6, label: "Education", id: "education" },
-  { num: 7, label: "Writing", id: "writing" },
+  { num: 7, label: "Strengths", id: "strengths" },
   { num: 8, label: "Contact", id: "contact" },
 ];
 
@@ -44,15 +53,16 @@ export function sectionNum(id: string): number {
 }
 
 export const hero = {
-  lines: ["Wei Chen,", "building things", "that think"],
+  lines: ["Wei Chen,", "the math under", "the machine"],
   lede: "Physics and math double major at Wabash College, then Columbia for computer science. I do research in <em>machine learning</em>, <em>NMR physics</em>, and <em>number theory</em>, and I'm aiming at <em>quantum computing</em>.",
   primary: { label: "See my research", href: "#research" },
   secondary: { label: "Get in touch", href: "#contact" },
+  // Proof points, not a repeat of the About sidebar.
   currently: [
-    { key: "Studying", val: "Physics & math" },
-    { key: "Based in", val: "Crawfordsville, IN" },
-    { key: "Focus", val: "AI & quantum" },
-    { key: "Class of", val: "2028" },
+    { key: "Record", val: "4.0 · 1st of 246" },
+    { key: "Papers", val: "2 under review" },
+    { key: "Summer 2026", val: "Helmholtz Mainz" },
+    { key: "IBM Quantum", val: "Excellence badge" },
   ],
 };
 
@@ -60,7 +70,7 @@ export const about = {
   title: "Some background, a few obsessions, the parts that matter.",
   paragraphs: [
     "I'm a double major in <em>physics and mathematics</em> at Wabash College, and through the 3-2 Combined Plan I'll go on to <em>Columbia</em> for computer science. What pulls me in isn't the code so much as the math underneath it: the structure that decides whether a thing actually works.",
-    "Most of my time goes to research. This summer I was a visiting researcher in Dmitry Budker's group at the Helmholtz-Institut Mainz, working on <em>zero-field NMR</em>. At the same time I worked on <em>single-pass generative models</em> in the Polymath Jr. program with Ricardo Baptista, and I have two <em>number theory</em> papers under review. Quantum computing is where I'm headed next. I finished IBM's Qiskit Global Summer School in August with the Quantum Excellence badge.",
+    "Most of my time goes to research. In summer 2026 I was a visiting researcher in Dmitry Budker's group at the Helmholtz-Institut Mainz, working on <em>zero-field NMR</em>. At the same time I worked on <em>single-pass generative models</em> in the Polymath Jr. program with Ricardo Baptista, and I have two <em>number theory</em> papers under review. Quantum computing is where I'm headed next. I finished IBM's Qiskit Global Summer School in August with the Quantum Excellence badge.",
     "I've studied and worked in China, Ireland, South Korea, Germany, and the US, and I speak Chinese, Cantonese, and English. I took Stanford's <em>Code in Place</em> as a student, then came back the next year to teach a section. I've kept a <em>4.0</em> so far, not because the grade is the point, but because I'd rather understand a thing all the way down.",
     "Outside the syllabus I sing second bass in the <em>Wabash Glee Club</em>. We sang our way through New York City over spring break, the best trip I've taken in school. I'm easygoing, and I can hold a real conversation with almost anyone. That's usually the thing that opens the door.",
   ],
@@ -83,7 +93,11 @@ export type Row = {
   body: string[];
   tags: string[];
   links?: Link[];
+  /** Draw the functional digraph of x ↦ k·xⁿ mod m under the row. */
+  digraph?: { k: number; n: number; m: number; caption: string };
 };
+
+const gh = (repo: string) => `https://github.com/Wei-Chen-7/${repo}`;
 
 export const research: { lede: string; items: Row[] } = {
   lede: "Open questions, and the people who let me work on them.",
@@ -98,6 +112,7 @@ export const research: { lede: string; items: Row[] } = {
         "Follow-up proposal: a network trained by simulation-based inference that reads J-couplings straight off a zero-field spectrum. The forward model is written and passes its first checks: one line at J for two spins, and lines at J and 2J for an XA₃ system.",
       ],
       tags: ["NMR", "Bayesian inference", "Python"],
+      links: [{ label: "Code", href: gh("ZULF-Lab") }],
     },
     {
       when: "Apr – Aug 2026",
@@ -110,6 +125,7 @@ export const research: { lede: string; items: Row[] } = {
         "Built an interactive marimo notebook of the method for the alphaXiv × marimo competition.",
       ],
       tags: ["Generative models", "Measure transport", "marimo"],
+      links: [{ label: "Notebook", href: gh("Molab-competition") }],
     },
     {
       when: "2026",
@@ -121,6 +137,13 @@ export const research: { lede: string; items: Row[] } = {
         "Two manuscripts are under review, at INTEGERS and the Electronic Journal of Combinatorics. Details under Writing.",
       ],
       tags: ["Number theory", "Combinatorics", "Python"],
+      links: [{ label: "Code", href: gh("Map-kx-Modulo-m") }],
+      digraph: {
+        k: 2,
+        n: 2,
+        m: 27,
+        caption: "x ↦ 2x² mod 27, every arrow drawn. Cycles in red.",
+      },
     },
     {
       when: "Oct 2025 – now",
@@ -155,7 +178,7 @@ export const research: { lede: string; items: Row[] } = {
 
 export const strengths = {
   title: "Five talents, in use.",
-  lede: "CliftonStrengths Top 5: what I lead with, and where each one still has an edge to grow.",
+  lede: "CliftonStrengths Top 5: what I lead with.",
   closing: {
     lead: "Five talents, pointed at the same thing:",
     soft: "the hard calls, the new rooms, the better paths.",
@@ -167,7 +190,6 @@ export const strengths = {
       metaphor: "The Spine",
       atBest:
         "I say the hard thing and move stuck rooms, cutting through the hedging to the real question.",
-      edge: "I can roll over softer voices. Learning to pause and leave room for the teammate who needs three breaths.",
     },
     {
       num: 2,
@@ -175,7 +197,6 @@ export const strengths = {
       metaphor: "The Front Door",
       atBest:
         "I turn a cold room warm, and leave with three contacts and a warm intro to a fourth.",
-      edge: "I can stay wide and surface-level. Learning to let a few relationships go deep.",
     },
     {
       num: 3,
@@ -183,7 +204,6 @@ export const strengths = {
       metaphor: "The Compass",
       atBest:
         "I see the paths through a mess: second-order effects early, the quiet flaw before it ships.",
-      edge: "I skip ahead and lose people who need the steps. Learning to walk the team through the map.",
     },
     {
       num: 4,
@@ -191,7 +211,6 @@ export const strengths = {
       metaphor: "The Anchor",
       atBest:
         "I trust my read. I commit under pressure and give others something steady to push against.",
-      edge: "Confidence can read as arrogance. Learning to sit still for input.",
     },
     {
       num: 5,
@@ -199,7 +218,6 @@ export const strengths = {
       metaphor: "The Multiplier",
       atBest:
         "I notice potential before the person does. Teaching, coaching, pairing: that's where I refuel, and people grow around it.",
-      edge: "I can over-invest in people who aren't reciprocating. Learning when to step back.",
     },
   ],
 };
@@ -210,8 +228,6 @@ export type Project = {
   tags: string[];
   links?: Link[];
 };
-
-const gh = (repo: string) => `https://github.com/Wei-Chen-7/${repo}`;
 
 export const projects: { lede: string; items: Project[] } = {
   lede: "Things I built, mostly because I wanted them to exist.",
@@ -378,7 +394,11 @@ export const education: { lede: string; items: Row[] } = {
   ],
 };
 
-export const writing = {
+export const writing: {
+  lede: string;
+  note: string;
+  items: { when: string; title: string; desc: string; tag: string; links?: Link[] }[];
+} = {
   lede: "Words I've put somewhere on purpose.",
   note: "Preprints get linked here as soon as they're public.",
   items: [
@@ -387,22 +407,27 @@ export const writing = {
       title: "Functional digraphs of the power-with-multiplier map f(x) = kx<sup>n</sup> mod m",
       desc: "Under review at INTEGERS.",
       tag: "Number theory",
+      links: [{ label: "Code", href: gh("Map-kx-Modulo-m") }],
     },
     {
       when: "2026",
       title: "Enumeration of 4 × n monotone matrices (OEIS A181198)",
       desc: "Under review at the Electronic Journal of Combinatorics.",
       tag: "Combinatorics",
+      links: [{ label: "OEIS A181198", href: "https://oeis.org/A181198" }],
     },
   ],
 };
 
 export const contact = {
   title: "Say hello, or send a strange link.",
-  cta: "Pick me for the things that matter: hard calls, new rooms, better paths.",
+  cta: "Got a hard problem in quantum, ML, or number theory? I'd like to hear it.",
   sub: "The fastest way to reach me is email. I read it daily, and I reply.",
   rows: [
     { k: "Email", v: identity.email, href: `mailto:${identity.email}`, external: false },
+    ...(identity.cv
+      ? [{ k: "CV", v: "Download PDF", href: asset(identity.cv), external: false }]
+      : []),
     {
       k: "GitHub",
       v: identity.github.label,

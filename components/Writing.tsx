@@ -1,5 +1,6 @@
 import SectionHead from "./SectionHead";
 import Reveal from "./Reveal";
+import { LinkList } from "./Rows";
 import { writing, sectionNum } from "@/lib/content";
 
 export default function Writing() {
@@ -19,6 +20,7 @@ export default function Writing() {
                   dangerouslySetInnerHTML={{ __html: w.title }}
                 />
                 <div className="body">{w.desc}</div>
+                <LinkList links={w.links} />
               </div>
               <div className="tags">
                 <span className="tag">{w.tag}</span>

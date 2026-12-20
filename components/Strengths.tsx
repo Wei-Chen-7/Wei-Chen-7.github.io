@@ -21,10 +21,6 @@ export default function Strengths() {
               </div>
               <span className="metaphor">{s.metaphor}</span>
               <p className="at-best">{s.atBest}</p>
-              <p className="edge">
-                <span className="edge-label">Growth edge</span>
-                {s.edge}
-              </p>
             </article>
           ))}
 

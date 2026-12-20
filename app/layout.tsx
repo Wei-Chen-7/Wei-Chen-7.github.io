@@ -27,9 +27,37 @@ const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
 });
 
-const SITE_TITLE = "Wei Chen · building things that think";
+const SITE_TITLE = "Wei Chen · the math under the machine";
 const SITE_DESCRIPTION =
   "Wei Chen is a physics and math double major at Wabash College, headed to Columbia for computer science, with research in machine learning, zero-field NMR, and number theory.";
+
+/* schema.org Person, so search engines can tell this Wei Chen apart from
+ * the many others and tie the site to the GitHub and LinkedIn profiles. */
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: identity.name,
+  url: identity.siteUrl,
+  email: `mailto:${identity.email}`,
+  description: SITE_DESCRIPTION,
+  affiliation: {
+    "@type": "CollegeOrUniversity",
+    name: "Wabash College",
+    url: "https://www.wabash.edu",
+  },
+  alumniOf: [
+    { "@type": "CollegeOrUniversity", name: "Wabash College" },
+    { "@type": "CollegeOrUniversity", name: "Munster Technological University" },
+  ],
+  knowsAbout: [
+    "Machine learning",
+    "Zero-field NMR",
+    "Number theory",
+    "Quantum computing",
+  ],
+  knowsLanguage: ["en", "zh", "yue"],
+  sameAs: [identity.github.href, identity.linkedin.href],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(identity.siteUrl),
@@ -60,15 +88,21 @@ export const metadata: Metadata = {
     locale: "en_US",
     type: "website",
   },
+  // The share image comes from app/opengraph-image.png and
+  // app/twitter-image.png (see scripts/make-og-image.mjs).
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  // TopNav rewrites these to match the theme actually in use.
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -96,6 +130,12 @@ export default function RootLayout({
           Skip to content
         </a>
         {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
       </body>
     </html>
   );

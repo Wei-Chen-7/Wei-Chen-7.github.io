@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import Digraph from "./Digraph";
 import type { Link, Row } from "@/lib/content";
 
 /* Outbound links as mono "Label ↗" chips — shared by rows and cards. */
@@ -41,6 +42,7 @@ export default function Rows({ items }: { items: Row[] }) {
                 ))}
               </ul>
             </div>
+            {r.digraph ? <Digraph {...r.digraph} /> : null}
             <LinkList links={r.links} />
           </div>
           <div className="tags">

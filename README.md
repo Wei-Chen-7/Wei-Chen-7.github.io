@@ -1,6 +1,6 @@
 # Wei Chen · personal site
 
-Personal website for **Wei Chen** — _"building things that think."_
+Personal website for **Wei Chen** — _"the math under the machine."_
 
 A single scrolling page built to feel like a printed object: heavy slab display
 type, warm ink on white paper, one reserved Wabash-red poster section, and a
@@ -45,6 +45,17 @@ and public GitHub repos. There are no placeholder sections left.
 - **Writing** lists the manuscripts under review; link preprints as they go public.
 - Section numbers are derived from `nav`, so adding or reordering a section
   only means editing that list.
+- **CV:** put the PDF in `public/` (e.g. `public/cv.pdf`) and set `identity.cv`
+  to `"/cv.pdf"` in `lib/content.ts`. A "CV (PDF)" button then appears in the
+  hero and a CV row in Contact; both stay hidden while it is `null`.
+- **Figure:** the Research row "Power maps mod n" draws the functional digraph
+  of x ↦ 2x² mod 27 (`components/Digraph.tsx`), computed and laid out at build
+  time. Change `digraph` on that row to draw a different map.
+- **Link previews:** `app/opengraph-image.png` and `app/twitter-image.png` are
+  the share card. Regenerate them with `node scripts/make-og-image.mjs` after
+  changing the headline (it fetches the fonts from Google Fonts).
+- `app/robots.ts` and `app/sitemap.ts` build `robots.txt` and `sitemap.xml`;
+  `app/layout.tsx` also emits schema.org `Person` data for search engines.
 - The site lives at `wei-chen-7.github.io`. If a custom domain is added,
   update `identity.domain` and `identity.siteUrl` in `lib/content.ts`.
 

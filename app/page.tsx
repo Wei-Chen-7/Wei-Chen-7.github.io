@@ -18,11 +18,11 @@ export default function Home() {
         <Hero />
         <About />
         <Research />
-        <Strengths />
+        <Writing />
         <Projects />
         <Experience />
         <Education />
-        <Writing />
+        <Strengths />
         <Contact />
       </main>
       <Footer />
