@@ -61,7 +61,7 @@ A single scrolling page — "a printed object you can scroll." Use `design/CONTE
 - **Projects / Experience / Education / Writing:** build the layouts, but fill with the
   **labeled placeholders** from `CONTENT.md` — do **not** invent or reuse the guide's sample
   projects (Marginalia, Resonance, JGU Mainz, Quantum lab) as if they were real.
-- **Contact:** `wchen@wabash.edu`, GitHub, LinkedIn, plus the CTA "Pick me for the things
+- **Contact:** `wchen29@wabash.edu`, GitHub, LinkedIn, plus the CTA "Pick me for the things
   that matter — hard calls, new rooms, better paths."
 - **Footer / colophon:** `© MMXXVI · Wei Chen · Built with care.`
 

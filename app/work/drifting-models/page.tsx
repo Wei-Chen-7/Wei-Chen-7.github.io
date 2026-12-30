@@ -28,7 +28,7 @@ export default function DriftingModels() {
       <PageHead
         title="Generating samples in one step"
         lede="Diffusion models run a network dozens or hundreds of times for each picture. Drifting models move that work into training, so one pass is enough. Below is the rule they learn from, live. Draw anything, and the points learn it as you go. Then change how they move."
-        who="Polymath Jr. program, April to August 2026, with Ricardo Baptista, University of Toronto"
+        who="Polymath Jr. program, June to August 2026, with Ricardo Baptista, University of Toronto"
         links={[
           { label: "My notebook", href: code.drifting },
           { label: "The paper that introduced it", href: "https://arxiv.org/abs/2602.04770" },

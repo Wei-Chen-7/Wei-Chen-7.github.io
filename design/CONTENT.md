@@ -17,7 +17,7 @@ needs Wei to confirm or supply real copy before launch.
 - **Logo mark:** circular monogram — a continuous sine wave forming a **W** nested inside a **C**
   ("Wei Chen as signal"). Knockout (white) on ink; on salmon for warm callouts.
 - **Domain:** wei-chen-7.github.io  *(weichen.studio is not registered yet)*
-- **Email:** **wchen@wabash.edu**  *(confirmed by Wei; the Brand Guide's `chen@wabash.edu` is wrong)*
+- **Email:** **wchen29@wabash.edu**  *(from Wei's CV; the Brand Guide's `chen@wabash.edu` is wrong)*
 - **GitHub:** github.com/Wei-Chen-7  *(the account was renamed from Chin-Way, whose profile URL now 404s)*
 - **LinkedIn:** linkedin.com/in/wei-chen  *(confirmed by Wei)*
 - **Status:** `◍ Open to summer 2027 research`  *(Dec 2026; was "Available for opportunities")*
@@ -75,4 +75,4 @@ Strengths-Portfolio slide treatment (cover / section opener / content) for this 
 - "CS · Physics · East Asian Literature" major combo → use **Math & Computer Science**.
 - "Learner" as a strength → use the **real Top-5** above.
 - Marginalia / Resonance / JGU Mainz / Quantum Information Lab specifics.
-- `chen@wabash.edu` → use **wchen@wabash.edu** (confirmed correct).
+- `chen@wabash.edu` → use **wchen29@wabash.edu** (from Wei's CV).

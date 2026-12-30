@@ -34,7 +34,7 @@ function Hero({ available, onScrollTo }) {
           </div>
           <div className="item">
             <span className="item-key">Currently</span>
-            <span className="item-val">ML REU, UofT</span>
+            <span className="item-val">Polymath Jr., UofT</span>
           </div>
           <div className="item">
             <span className="item-key">Open to</span>
