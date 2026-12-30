@@ -96,7 +96,7 @@ export default function Home() {
               <var>m</var>, every one on a loop carries the same tree, and swapping the multiplier <var>k</var> for
               another of them cannot alter it. All <var>k</var> can do is rejoin the loops.
             </p>
-            <p className="who">Number theory, under review at INTEGERS</p>
+            <p className="who">Number theory, manuscript in revision</p>
             <p className="links">
               <TextLink href={routes.powerMaps}>The results</TextLink>
               <TextLink href={code.powerMaps} about="for the power maps paper">

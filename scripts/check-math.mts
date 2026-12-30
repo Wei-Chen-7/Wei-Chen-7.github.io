@@ -184,7 +184,8 @@ for (const [p, g] of [[89, 3], [73, 5], [41, 6], [113, 3], [61, 2], [97, 5]])
     "the best fixed reach"
   );
   ok(Math.max(...kernels.Cauchy) < 0.02, "the Cauchy kernel stays under 0.02");
-  for (const r of figures.nmr.library) ok(r.width / r.floor < 1.03, `${r.molecule} is within 3% of the floor`);
+  // Both numbers are stored to 0.001 mHz, so allow for that. Unrounded, the widest is methanol at 1.025.
+  for (const r of figures.nmr.library) ok((r.width - 5e-4) / (r.floor + 5e-4) <= 1.025, `${r.molecule} is within 2.5% of the Cramér-Rao limit`);
   const { J_CH, J_HH, truth } = figures.nmr.methanol;
   same([J_CH.length, J_HH.length], [60, 60], "sixty fits");
   ok(J_CH.every((v: number) => Math.abs(v - truth.J_CH) < 2e-4), "J_CH comes back every time");

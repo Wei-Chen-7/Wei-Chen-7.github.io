@@ -15,7 +15,7 @@ export const identity = {
   // Where the site actually lives. Swap both lines if a custom domain is added.
   domain: "wei-chen-7.github.io",
   siteUrl: "https://wei-chen-7.github.io",
-  email: "wchen@wabash.edu",
+  email: "wchen29@wabash.edu",
   github: "https://github.com/Wei-Chen-7",
   linkedin: "https://www.linkedin.com/in/wei-chen/",
   status: "Open to summer 2027 research",
@@ -180,7 +180,7 @@ export const papers = {
   digraphs: {
     title:
       "Functional digraphs of the <span class='whole'>power-with-multiplier</span> map <var>f</var>(<var>x</var>) = <var>kx</var><sup><var>n</var></sup> mod <var>m</var>",
-    status: "Under review at INTEGERS",
+    status: "Manuscript in revision",
     body: "Loops, trees and fixed points of the map at the top of this page, in closed form.",
     links: [
       { label: "Summary", href: routes.powerMaps },
@@ -230,7 +230,7 @@ export const builtToo: Built[] = [
   },
   {
     title: "Drug-expiry early warning",
-    body: "A system that warns people before their medicine expires. Patented in 2025.",
+    body: "A system that warns people before their medicine expires. Software copyright registered in 2024 (No. 2024SR0992467).",
     links: [],
   },
 ];
@@ -239,7 +239,7 @@ export type Line = { when: string; what: string; where: string };
 
 export const education: Line[] = [
   { when: "From 2028", what: "B.S. in computer science", where: "Columbia University, through Wabash’s 3-2 Combined Plan" },
-  { when: "2025 – 2028", what: "B.A. in physics and mathematics", where: "Wabash College. 4.0 GPA, first of 246. Full-tuition merit scholarship" },
+  { when: "2025 – 2028", what: "B.A. in physics and mathematics", where: "Wabash College. 4.0 GPA, first of 225. Full-tuition merit scholarship" },
   { when: "Summer 2026", what: "Networked autonomous systems", where: "Zhejiang University, SDG Global Summer School" },
   { when: "2025 – 2026", what: "Summer and winter exchange", where: "Hanyang University, Seoul" },
   { when: "2024 – 2025", what: "B.Eng., mechanical engineering", where: "Munster Technological University, Cork. First-class standing" },
@@ -247,12 +247,12 @@ export const education: Line[] = [
 
 export const experience: Line[] = [
   { when: "2026 – now", what: "Supplemental Instruction leader, Calculus II", where: "Wabash College" },
-  { when: "2026 – now", what: "Marketing and communications", where: "Journal of Reliability Science and Engineering, IOP Publishing" },
+  { when: "Jul 2026 – now", what: "Intern Editor and Global Promotion Ambassador", where: "Journal of Reliability Science and Engineering, IOP Publishing" },
+  { when: "Apr 2026 – now", what: "Section leader, Code in Place", where: "Stanford, a year after taking the course. Code in Place 2026, Code in Place X, Probability for AI" },
   { when: "2025 – now", what: "Research assistant, multimodal interaction data", where: "Shanghai Jiao Tong University, with Dr. Ren" },
   { when: "2025 – now", what: "Innovation consultant", where: "CIBE, Wabash College" },
-  { when: "Summer 2026", what: "Visiting researcher, zero-field NMR", where: "Helmholtz-Institut Mainz" },
+  { when: "Jun – Sep 2026", what: "Visiting researcher, zero-field NMR", where: "Helmholtz-Institut Mainz" },
   { when: "Summer 2026", what: "Qiskit Global Summer School", where: "IBM Quantum, finished with the Quantum Excellence badge" },
-  { when: "Spring 2026", what: "Section leader, Code in Place", where: "Stanford, a year after taking the course" },
   { when: "Summer 2025", what: "Investment and analytics intern", where: "AIA Group, Hong Kong" },
   { when: "2018 – 2024", what: "Founder, Way Volunteer Association", where: "Pingjiang, China. Over 100 members, 15 health campaigns" },
 ];

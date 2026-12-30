@@ -2,9 +2,9 @@
 
 const EXP = [
   {
-    when: 'Apr 2026 — Jun 2026',
+    when: 'Jun 2026 – Aug 2026',
     where: 'Toronto, ON',
-    title: 'Machine Learning REU Researcher',
+    title: 'Machine Learning Researcher, Polymath Jr.',
     at: 'University of Toronto',
     body: [
       'Density estimation for Bayesian posterior approximation in high-dimensional parameter spaces (d > 50), using normalizing flows and transport-map techniques.',

@@ -28,7 +28,7 @@ export default function PowerMaps() {
             <var>k</var>, <var>n</var> and <var>m</var> alone.
           </>
         }
-        who="Number theory, under review at INTEGERS"
+        who="Number theory, manuscript in revision"
         links={[
           { label: "The essay", href: routes.essay },
           { label: "Code", href: code.powerMaps },

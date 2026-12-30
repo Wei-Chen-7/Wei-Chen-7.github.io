@@ -21,7 +21,7 @@ export default function ZeroFieldNmr() {
       <PageHead
         title="Reading molecules at zero field"
         lede="Switch off the magnet and a small molecule’s NMR spectrum comes down to a few sharp lines. I train neural networks to read one such spectrum and give back every answer that fits it, with the odds of each."
-        who="Follow-up to my summer in Dmitry Budker’s group, Helmholtz-Institut Mainz, 2026"
+        who="Follow-up to my summer in Dmitry Budker’s group, Helmholtz-Institut Mainz, June to September 2026"
         links={[{ label: "Code", href: code.nmr }]}
       >
         <figure>
@@ -47,8 +47,9 @@ export default function ZeroFieldNmr() {
             more: benzene has 136 lines above 1% of its strongest.
           </p>
           <p>
-            In summer 2026 I worked on experiments of this kind in Mainz, including <span className="whole">photo-CIDNP</span>, which uses light to
-            line up the nuclear spins of biomolecules. This project came out of that summer.
+            In summer 2026 I helped set up experiments of this kind in Mainz and watched PhD students run the
+            measurements, including <span className="whole">photo-CIDNP</span>, which uses light to line up the nuclear spins of biomolecules. This
+            project came out of that summer.
           </p>
         </Section>
 
@@ -84,8 +85,9 @@ export default function ZeroFieldNmr() {
             guesses the result is exact. The network only decides how quickly you get there.
           </p>
           <p>
-            The test is the information floor, the narrowest range the noise allows. Four molecules, four networks, all
-            within 3% of it.
+            The test is the <span className="whole">Cramér-Rao</span> limit, the narrowest range the noise allows. I trained a network for each of
+            four molecules: formic acid, formaldehyde, glycine and methanol. On simulated spectra, all four come within
+            2.5% of that limit.
           </p>
           <figure className="table">
             <div className="scroll">
@@ -95,7 +97,7 @@ export default function ZeroFieldNmr() {
                     <th scope="col">Molecule</th>
                     <th scope="col">Spins</th>
                     <th scope="col">Network, mHz</th>
-                    <th scope="col">Floor, mHz</th>
+                    <th scope="col">Limit, mHz</th>
                   </tr>
                 </thead>
                 <tbody>
