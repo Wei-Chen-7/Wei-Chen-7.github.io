@@ -1,35 +1,33 @@
 import type { Metadata, Viewport } from "next";
-import { Alfa_Slab_One, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import { STIX_Two_Text } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
 import { identity } from "@/lib/content";
 
-/* Free, OFL-licensed Google Fonts — the production type stack.
- * Display — Alfa Slab One · Body — Hanken Grotesk · Mono — JetBrains Mono.
- * The licensed Girga / Untitled Sans files are intentionally not shipped. */
-const alfa = Alfa_Slab_One({
-  weight: "400",
-  subsets: ["latin"],
+/* One typeface for words, in two widths: Zalando Sans, cut down to what the site
+ * uses by scripts/cut-font.py. STIX Two Text was drawn for mathematics, and
+ * sets nothing else. */
+const sans = localFont({
+  src: "./fonts/ring-sans.woff2",
+  weight: "400 600",
+  declarations: [{ prop: "font-stretch", value: "100% 112.5%" }],
   display: "swap",
-  variable: "--font-alfa",
+  adjustFontFallback: false, // globals.css has closer stand-ins, one for each width
+  variable: "--font-words",
 });
 
-const hanken = Hanken_Grotesk({
-  weight: ["300", "400", "500", "600", "700"],
+const math = STIX_Two_Text({
   subsets: ["latin"],
+  style: ["normal", "italic"],
   display: "swap",
-  variable: "--font-hanken",
-});
-
-const jetbrains = JetBrains_Mono({
-  weight: ["400", "500"],
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-jetbrains",
+  variable: "--font-stix",
 });
 
 const SITE_TITLE = "Wei Chen · the math under the machine";
 const SITE_DESCRIPTION =
-  "Wei Chen is a physics and math double major at Wabash College, headed to Columbia for computer science, with research in machine learning, zero-field NMR, and number theory.";
+  "Wei Chen studies physics and mathematics at Wabash College, then computer science at Columbia, with research in zero-field NMR, generative models and number theory.";
 
 /* schema.org Person, so search engines can tell this Wei Chen apart from
  * the many others and tie the site to the GitHub and LinkedIn profiles. */
@@ -56,30 +54,15 @@ const personJsonLd = {
     "Quantum computing",
   ],
   knowsLanguage: ["en", "zh", "yue"],
-  sameAs: [identity.github.href, identity.linkedin.href],
+  sameAs: [identity.github, identity.linkedin],
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(identity.siteUrl),
-  title: {
-    default: SITE_TITLE,
-    template: "%s · Wei Chen",
-  },
+  title: { default: SITE_TITLE, template: "%s · Wei Chen" },
   description: SITE_DESCRIPTION,
   applicationName: "Wei Chen",
   authors: [{ name: "Wei Chen", url: identity.siteUrl }],
-  alternates: { canonical: "/" },
-  keywords: [
-    "Wei Chen",
-    "Wabash College",
-    "mathematics",
-    "physics",
-    "Columbia University",
-    "machine learning",
-    "quantum computing",
-    "ZULF NMR",
-    "number theory",
-  ],
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
@@ -89,47 +72,40 @@ export const metadata: Metadata = {
     type: "website",
   },
   // The share image comes from app/opengraph-image.png and
-  // app/twitter-image.png (see scripts/make-og-image.mjs).
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-  },
+  // app/twitter-image.png (see scripts/make-og-image.mts).
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
-  // TopNav rewrites these to match the theme actually in use.
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-  ],
+  // Every page opens on black, in both themes.
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+/* Set the theme, and how much moves, before the first paint: a saved choice, else the system's. */
+const SETTINGS_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('js');function set(name,on,off,query){var v;try{v=localStorage.getItem(name)}catch(e){}if(v!==on&&v!==off)v=matchMedia(query).matches?on:off;d.setAttribute('data-'+name,v)}set('theme','dark','light','(prefers-color-scheme: dark)');set('motion','less','full','(prefers-reduced-motion: reduce)')})();`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${alfa.variable} ${hanken.variable} ${jetbrains.variable}`}
+      className={`${sans.variable} ${math.variable}`}
     >
       <head>
-        {/* Set the theme before paint to avoid a flash. Respects a saved
-            choice, otherwise follows the OS preference. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}})();`,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: SETTINGS_SCRIPT }} />
       </head>
       <body>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        {children}
+        <SiteHeader />
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
+        <SiteFooter />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

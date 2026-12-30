@@ -1,8 +1,7 @@
 /**
  * Wei Chen monogram — "Wei as signal".
  * A continuous sine wave forming a W nested inside a C.
- * Drawn in `currentColor` so it inks on paper and knocks out to white
- * on the red poster / dark surfaces automatically.
+ * Drawn in `currentColor`, so it takes the colour of whatever it sits on.
  */
 export default function Logo({
   size = 44,
@@ -19,8 +18,9 @@ export default function Logo({
       height={size}
       viewBox="0 0 100 100"
       fill="none"
-      role="img"
-      aria-label={title}
+      role={title ? "img" : undefined}
+      aria-label={title || undefined}
+      aria-hidden={title ? undefined : true}
       className={className}
     >
       <g

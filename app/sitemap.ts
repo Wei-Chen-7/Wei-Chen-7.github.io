@@ -1,16 +1,13 @@
 import type { MetadataRoute } from "next";
-import { identity } from "@/lib/content";
+import { identity, routes } from "@/lib/content";
 
-// Built into out/sitemap.xml by the static export. One page, so one entry.
+// Built into out/sitemap.xml by the static export.
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: `${identity.siteUrl}/`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-  ];
+  const built = new Date();
+  return ["/", ...Object.values(routes)].map((path) => ({
+    url: `${identity.siteUrl}${path}`,
+    lastModified: built,
+  }));
 }
