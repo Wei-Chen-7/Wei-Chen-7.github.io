@@ -79,15 +79,15 @@ export default function ZeroFieldNmr() {
 
         <Section id="method" title="How the network learns">
           <p>
-            I simulate 150,000 spectra with known couplings, fields and decay times, and train a network to run that
+            I simulate 150,000 spectra of formic acid with known couplings, fields and decay times, and train a network to run that
             backwards, from a spectrum to a cloud of values that could have produced it. Then every guess in the cloud
             is weighted by how well it explains the spectrum, which the simulator can compute exactly. With enough
             guesses the result is exact. The network only decides how quickly you get there.
           </p>
           <p>
             The test is the <span className="whole">Cramér-Rao</span> limit, the narrowest range the noise allows. I trained a network for each of
-            four molecules: formic acid, formaldehyde, glycine and methanol. On simulated spectra, all four come within
-            2.5% of that limit.
+            four molecules: formic acid, formaldehyde, glycine and methanol. The last three networks learned from 60,000
+            spectra each. On simulated spectra, all four come within 2.5% of that limit.
           </p>
           <figure className="table">
             <div className="scroll">
